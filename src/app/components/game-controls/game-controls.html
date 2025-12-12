@@ -1,0 +1,9 @@
+<div class="controls-container">
+    <div class="status-panel" [class.alert]="inCheck">
+        <h2>{{ statusMessage }}</h2>
+    </div>
+
+    <button (click)="newGame.emit()" class="new-game-btn">
+        New Game
+    </button>
+</div>

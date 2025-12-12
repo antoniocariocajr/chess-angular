@@ -1,0 +1,22 @@
+<div class="board">
+    <div *ngFor="let rank of ranks; let r = index" class="rank">
+        <div *ngFor="let file of files; let f = index" 
+             class="square" 
+             [class.light]="isLightSquare(r, f)"
+             [class.dark]="!isLightSquare(r, f)"
+             [class.highlight]="isHighlight(r, f)"
+             (click)="onSquareClick(r, f)">
+             
+             <span class="piece" *ngIf="boardState[r][f]">
+                 {{ getPieceIcon(boardState[r][f]) }}
+             </span>
+             
+             <!-- Rank/File labels for corners -->
+             <span *ngIf="f === 0" class="coord rank-coord">{{ rank }}</span>
+             <span *ngIf="r === 7" class="coord file-coord">{{ file }}</span>
+             
+             <!-- Legal Move Indicator (dot) -->
+             <div *ngIf="isHighlight(r, f)" class="legal-dot"></div>
+        </div>
+    </div>
+</div>

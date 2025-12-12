@@ -1,0 +1,51 @@
+.controls-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 200px;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-panel {
+    text-align: center;
+}
+
+.status-panel h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.alert {
+    color: #ff4081;
+    /* Pink/Red for alert */
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.new-game-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #000;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

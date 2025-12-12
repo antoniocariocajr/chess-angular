@@ -1,0 +1,27 @@
+<div class="app-container">
+  <header>
+    <h1>Bill Chess AI</h1>
+  </header>
+
+  <main class="game-layout">
+    <div class="loading" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Connecting to server...</p>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+      <button (click)="startNewGame()">Retry Connection</button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && !errorMessage && gameState">
+        <app-board *ngIf="gameState" [fen]="gameState.fen" [legalMoves]="legalMoves" [lastMove]="gameState.lastMoveUci"
+        [orientation]="'w'" (squareClicked)="onSquareClicked($event)">
+        </app-board>
+
+        <app-game-controls *ngIf="gameState" [status]="gameState.status" [activeColor]="gameState.activeColor"
+        [inCheck]="gameState.inCheck" (newGame)="startNewGame()">
+        </app-game-controls>
+    </ng-container>
+  </main>
+</div>

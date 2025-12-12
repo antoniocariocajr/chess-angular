@@ -1,0 +1,84 @@
+.board {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    /* Adjust size */
+    height: 400px;
+    border: 5px solid #333;
+    user-select: none;
+}
+
+.rank {
+    display: flex;
+    flex: 1;
+}
+
+.square {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.light {
+    background-color: var(--board-light);
+    color: var(--board-dark);
+    /* For coordinate text if needed */
+}
+
+.dark {
+    background-color: var(--board-dark);
+    color: var(--board-light);
+}
+
+.piece {
+    font-size: 2.5rem;
+    font-weight: bold;
+    /* Determine color based on piece case? */
+    /* Usually white pieces are white outline, black are black filled. 
+       But in Unicode they are specific characters. 
+       However, on a colored board, we might want to style them. */
+    color: black;
+    z-index: 2;
+}
+
+/* Adjust piece colors to stand out */
+/* If needed, we can set specific colors for P vs p if standard unicode isn't enough */
+/* Unicode black pieces are filled, white pieces are outlined usually. */
+
+.highlight {
+    /* Optional background highlight */
+    /* background-color: var(--highlight) !important; */
+}
+
+.legal-dot {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.square:hover {
+    filter: brightness(1.1);
+}
+
+.coord {
+    position: absolute;
+    font-size: 0.7rem;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.rank-coord {
+    top: 2px;
+    left: 2px;
+}
+
+.file-coord {
+    bottom: 2px;
+    right: 2px;
+}
