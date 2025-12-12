@@ -2,18 +2,22 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Board } from './components/board/board';
 import { GameControls } from './components/game-controls/game-controls';
+import { StatusBoard } from './components/status-board/status-board';
+import { HistoryBoard } from './components/history-board/history-board';
 import { ChessService, GameState, Move, LegalMoves } from './services/chess';
+import { GameStateService } from './services/game-state.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, Board, GameControls],
+  imports: [CommonModule, Board, GameControls, StatusBoard, HistoryBoard],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   title = 'bill-chess-angular';
   private chessService = inject(ChessService);
+  private gameStateService = inject(GameStateService);
 
   gameState: GameState | null = null;
   selectedSquare: string | null = null;
@@ -45,6 +49,7 @@ export class App {
 
   updateState(state: GameState, resetSelection = true) {
     this.gameState = state;
+    this.gameStateService.updateState(state);
     if (resetSelection) {
       this.selectedSquare = null;
       this.legalMoves = [];

@@ -1,27 +1,31 @@
 <div class="app-container">
-  <header>
-    <h1>Bill Chess AI</h1>
-  </header>
+  <div class="left-panel">
+    <app-status-board></app-status-board>
+  </div>
 
-  <main class="game-layout">
-    <div class="loading" *ngIf="isLoading">
+  <div class="main-content">
+    <div class="loading-overlay" *ngIf="isLoading">
       <div class="spinner"></div>
-      <p>Connecting to server...</p>
+      <p>Loading Game...</p>
     </div>
 
-    <div class="error-message" *ngIf="errorMessage">
-      <p>{{ errorMessage }}</p>
-      <button (click)="startNewGame()">Retry Connection</button>
+    <!-- Error Banner -->
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+      <button (click)="startNewGame()">Retry</button>
     </div>
 
-    <ng-container *ngIf="!isLoading && !errorMessage && gameState">
-        <app-board *ngIf="gameState" [fen]="gameState.fen" [legalMoves]="legalMoves" [lastMove]="gameState.lastMoveUci"
-        [orientation]="'w'" (squareClicked)="onSquareClicked($event)">
-        </app-board>
+    <app-board *ngIf="gameState" [fen]="gameState.fen" [selectedSquare]="selectedSquare" [legalMoves]="legalMoves"
+      [lastMove]="gameState.lastMoveUci" (squareClicked)="onSquareClicked($event)">
+    </app-board>
 
-        <app-game-controls *ngIf="gameState" [status]="gameState.status" [activeColor]="gameState.activeColor"
-        [inCheck]="gameState.inCheck" (newGame)="startNewGame()">
-        </app-game-controls>
-    </ng-container>
-  </main>
+    <div class="controls-area">
+      <app-game-controls (newGame)="startNewGame()">
+      </app-game-controls>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <app-history-board></app-history-board>
+  </div>
 </div>

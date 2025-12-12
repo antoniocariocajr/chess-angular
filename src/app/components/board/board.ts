@@ -12,6 +12,7 @@ export class Board implements OnChanges {
   @Input() fen: string = '';
   @Input() legalMoves: string[] = []; // Target squares, e.g., ["e3", "e4"]
   @Input() lastMove: string | null = null; // e.g., "e2e4"
+  @Input() selectedSquare: string | null = null;
   @Input() orientation: 'w' | 'b' = 'w';
 
   @Output() squareClicked = new EventEmitter<string>();
@@ -74,12 +75,11 @@ export class Board implements OnChanges {
 
   isHighlight(rankIndex: number, fileIndex: number): boolean {
     const square = this.files[fileIndex] + this.ranks[rankIndex];
-    // Highlight if it's a legal move target OR selected source (need input for selected source?)
-    // Actually, standard way is to show dots on legal targets.
-    // Parent component manages selection logic?
-    // For now, check if square is in legalMoves.
-    // legalMoves usually contains full move strings or target squares?
-    // If parent passes targets like "e3", then exact match.
+
+    // Highlight if selected
+    if (this.selectedSquare === square) return true;
+
+    // Highlight if it's a legal move target
     return this.legalMoves.includes(square);
   }
 }

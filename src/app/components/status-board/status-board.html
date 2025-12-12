@@ -1,0 +1,27 @@
+<div class="status-panel">
+  <h3>Game Status</h3>
+  
+  <div class="status-item" [class.check]="inCheck()">
+    <span class="label">State:</span>
+    <span class="value">{{ status() }}</span>
+    <span *ngIf="inCheck()" class="warning-badge">CHECK!</span>
+  </div>
+
+  <div class="status-item">
+    <span class="label">Turn:</span>
+    <span class="value turn-indicator" [class.white]="turn() === 'White'" [class.black]="turn() === 'Black'">
+        {{ turn() }}
+    </span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="stat-label">Half Moves</span>
+      <span class="stat-value">{{ halfMoveClock() }}</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Full Moves</span>
+      <span class="stat-value">{{ fullMoveNumber() }}</span>
+    </div>
+  </div>
+</div>
