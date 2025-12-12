@@ -35,7 +35,7 @@ export class GameStateService {
 
     readonly capturedPieces = computed(() => {
         const fen = this.fen();
-        if (!fen) return { white: [], black: [] };
+        if (!fen) return { whiteValuable: [], blackValuable: [] };
 
         const boardPart = fen.split(' ')[0];
         const presentPieces = {

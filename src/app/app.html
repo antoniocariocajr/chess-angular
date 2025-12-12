@@ -1,9 +1,15 @@
 <div class="app-container">
+  <!-- Left Panel: Player -->
   <div class="left-panel">
-    <app-status-board></app-status-board>
+    <app-player-info name="Player (White)" color="w" [isTurn]="isWhiteTurn" [moves]="whiteMoves"
+      [capturedPieces]="whiteCapturedPieces" [status]="whiteStatus">
+    </app-player-info>
   </div>
 
+  <!-- Main Content: Board and Controls -->
   <div class="main-content">
+    <h1 class="game-title">{{ title }}</h1>
+
     <div class="loading-overlay" *ngIf="isLoading">
       <div class="spinner"></div>
       <p>Loading Game...</p>
@@ -13,6 +19,17 @@
     <div class="error-banner" *ngIf="errorMessage">
       {{ errorMessage }}
       <button (click)="startNewGame()">Retry</button>
+    </div>
+
+    <!-- Win/Draw Alerts -->
+    <div *ngIf="status() === 'WHITE_WON'" class="alert alert-success">
+      🎉 White Won!
+    </div>
+    <div *ngIf="status() === 'BLACK_WON'" class="alert alert-danger">
+      💀 Black Won!
+    </div>
+    <div *ngIf="status() === 'DRAW'" class="alert alert-warning">
+      🤝 Game Drawn!
     </div>
 
     <app-board *ngIf="gameState" [fen]="gameState.fen" [selectedSquare]="selectedSquare" [legalMoves]="legalMoves"
@@ -25,7 +42,10 @@
     </div>
   </div>
 
+  <!-- Right Panel: Bot -->
   <div class="right-panel">
-    <app-history-board></app-history-board>
+    <app-player-info name="Bot (Black)" color="b" [isTurn]="isBlackTurn" [moves]="blackMoves"
+      [capturedPieces]="blackCapturedPieces" [status]="blackStatus">
+    </app-player-info>
   </div>
 </div>

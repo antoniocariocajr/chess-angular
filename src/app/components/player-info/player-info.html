@@ -1,0 +1,38 @@
+<div class="header">
+    <h2 class="player-name">
+        <span *ngIf="color === 'w'" class="piece">♔</span>
+        <span *ngIf="color === 'b'" class="piece">♚</span>
+        {{ name }}
+    </h2>
+    
+    <div class="status-badge" [ngClass]="{
+        'status-playing': status === 'Playing',
+        'status-win': status === 'Winner',
+        'status-draw': status === 'Draw'
+    }">
+        {{ status }}
+    </div>
+</div>
+
+<div class="captured-section">
+    <div class="section-title">Captured</div>
+    <div class="captured-pieces">
+        <span *ngFor="let piece of capturedPieces" class="piece" [title]="piece">
+            {{ getPieceIcon(piece) }}
+        </span>
+        <span *ngIf="capturedPieces.length === 0" style="color: #555; font-size: 0.8rem;">None</span>
+    </div>
+</div>
+
+<div class="history-section" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+    <div class="section-title">Move History</div>
+    <div class="history-container">
+        <div *ngFor="let move of moves; let i = index" class="move-item">
+            <span class="move-number">{{ i + 1 }}.</span>
+            <span class="move-text">{{ move }}</span>
+        </div>
+        <div *ngIf="moves.length === 0" style="color: #555; font-size: 0.8rem; text-align: center; padding: 1rem;">
+            No moves yet
+        </div>
+    </div>
+</div>

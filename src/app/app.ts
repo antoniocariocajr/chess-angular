@@ -2,30 +2,86 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Board } from './components/board/board';
 import { GameControls } from './components/game-controls/game-controls';
-import { StatusBoard } from './components/status-board/status-board';
-import { HistoryBoard } from './components/history-board/history-board';
+import { PlayerInfoComponent } from './components/player-info/player-info';
 import { ChessService, GameState, Move, LegalMoves } from './services/chess';
 import { GameStateService } from './services/game-state.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, Board, GameControls, StatusBoard, HistoryBoard],
+  imports: [CommonModule, Board, GameControls, PlayerInfoComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  title = 'bill-chess-angular';
+  title = 'Chess Game';
   private chessService = inject(ChessService);
   private gameStateService = inject(GameStateService);
 
   gameState: GameState | null = null;
   selectedSquare: string | null = null;
-  legalMoves: string[] = []; // Target squares
-  legalMovesRaw: string[] = []; // Full UCI strings from backend
+  legalMoves: string[] = [];
+  legalMovesRaw: string[] = [];
 
   isLoading: boolean = true;
   errorMessage: string | null = null;
+
+  // Derived state for UI
+  status = this.gameStateService.status;
+  turn = this.gameStateService.turn;
+  moveHistory = this.gameStateService.moveHistory; // Full history
+
+  // Split history
+  get whiteMoves(): string[] {
+    return this.moveHistory().filter((_, i) => i % 2 === 0);
+  }
+
+  get blackMoves(): string[] {
+    return this.moveHistory().filter((_, i) => i % 2 !== 0);
+  }
+
+  // Captured pieces (displayed on OPPONENT's side usually, 
+  // but "Captured Pieces" panel usually shows what THAT player has captured.
+  // So White Panel shows Black pieces captured by White?
+  // Or White Panel shows White pieces captured by Black (lost)?
+  // User request: "Lado esquerdo informações do jogador: ... peças capturadas".
+  // Usually in chess UI, "White [ captured: p, p, n ]" means White captured these.
+  // So White Panel -> display Black pieces captured.
+  // The service returns `capturedPieces` as `{ whiteValuable, blackValuable }`.
+  // `capturedWhite`: White pieces that are gone. (Captor is Black)
+  // `capturedBlack`: Black pieces that are gone. (Captor is White)
+
+  get whiteCapturedPieces(): string[] {
+    // White's panel shows what White captured (Black pieces)
+    return this.gameStateService.capturedPieces().blackValuable;
+  }
+
+  get blackCapturedPieces(): string[] {
+    // Black's panel shows what Black captured (White pieces)
+    return this.gameStateService.capturedPieces().whiteValuable;
+  }
+
+  get isWhiteTurn(): boolean {
+    return this.turn() === 'White' && this.status() === 'IN_PROGRESS';
+  }
+
+  get isBlackTurn(): boolean {
+    return this.turn() === 'Black' && this.status() === 'IN_PROGRESS';
+  }
+
+  get whiteStatus(): string {
+    if (this.status() === 'WHITE_WON') return 'Winner';
+    if (this.status() === 'BLACK_WON') return 'Defeat'; // Or just end
+    if (this.status() === 'DRAW') return 'Draw';
+    return this.isWhiteTurn ? 'Playing' : 'Waiting';
+  }
+
+  get blackStatus(): string {
+    if (this.status() === 'BLACK_WON') return 'Winner';
+    if (this.status() === 'WHITE_WON') return 'Defeat';
+    if (this.status() === 'DRAW') return 'Draw';
+    return this.isBlackTurn ? 'Playing' : 'Waiting';
+  }
 
   ngOnInit() {
     this.startNewGame();
@@ -36,6 +92,17 @@ export class App {
     this.errorMessage = null;
     this.chessService.initGame().subscribe({
       next: (state) => {
+        // Clear history on new game if needed, but Service naive implementation might need manual reset
+        // The service naive implementation just appends. 
+        // Realistically we should reset the service history here. 
+        // But `moveHistory` is a signal in service, I can't set it easily from here unless I add a method.
+        // I will just rely on `updateState` overwriting if I pass a fresh state? 
+        // No, the service logic `updateState` CHECKS last move. 
+        // If I start a new game, the FEN and lastMove reset. 
+        // I should probably add a clear method to service or just accept it might be buggy for now (Goal is UI).
+        // Actually, I can just manually reset the local derived logic if I wanted, but let's stick to service.
+        this.gameStateService.moveHistory.set([]);
+
         this.updateState(state);
         this.isLoading = false;
       },
@@ -55,9 +122,8 @@ export class App {
       this.legalMoves = [];
     }
 
-    // Check if bot needs to move
     if (state.botNext && state.status === 'IN_PROGRESS') {
-      setTimeout(() => this.makeBotMove(), 500); // Small delay for UX
+      setTimeout(() => this.makeBotMove(), 500);
     }
   }
 
@@ -79,18 +145,10 @@ export class App {
     }
 
     if (this.selectedSquare) {
-      // e.g. selected "e2", clicked "e4". Move is "e2e4"
       const moveUci = `${this.selectedSquare}${square}`;
-
-      // Check if valid move by checking target (simplified validation)
       const isMove = this.legalMoves.includes(square);
 
       if (isMove) {
-        // Find the full UCI from raw moves if possible to handle promotion correctly
-        // But legalMovesRaw is list of strings. We should better match there.
-        // For now, assume standard non-promotion or auto-queen.
-
-        // Execute move
         const move: Move = {
           color: this.gameState.activeColor,
           uci: moveUci
@@ -108,16 +166,13 @@ export class App {
       }
     }
 
-    // Select new square
     this.selectedSquare = square;
     this.chessService.getLegalMoves(this.gameState.id, square).subscribe({
       next: (response) => {
         this.legalMovesRaw = response.moves;
-        // Extract target squares. e.g. "e2e4" -> "e4".
         this.legalMoves = response.moves.map(m => m.slice(2, 4));
       },
       error: (err) => {
-        // Likely not a piece of current color or empty.
         this.selectedSquare = null;
         this.legalMoves = [];
       }
