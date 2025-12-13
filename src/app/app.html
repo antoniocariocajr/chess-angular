@@ -48,4 +48,8 @@
       [capturedPieces]="blackCapturedPieces" [status]="blackStatus">
     </app-player-info>
   </div>
+
+  <app-promotion-modal [isOpen]="showPromotionModal" [color]="gameState?.activeColor || 'w'"
+    (promote)="onPromote($event)" (cancel)="onPromotionCancel()">
+  </app-promotion-modal>
 </div>

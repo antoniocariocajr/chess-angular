@@ -1,59 +1,65 @@
-# ChessAngular
+# ♟️ Angular Chess
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+Welcome to **Angular Chess**, a modern, responsive, and interactive chess application built with Angular.
+Challenge the built-in bot, analyze your moves, and enjoy a premium chess experience.
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+- **Interactive Board**: Drag (or click) to move logic with highlighting.
+- **Smart Bot**: Play against a basic engine (Random/Minimax stub).
+- **Split History**: Dedicated panels for White and Black move history.
+- **Responsive Design**: A fluid 3-column layout that adapts to any screen size.
+- **Pawn Promotion**: Interactive modal to select your promotion piece (Queen, Rook, Bishop, Knight).
+- **Visual Feedback**:
+  - Active Turn Highlighting
+  - Captured Pieces Display
+  - Game Status Alerts (Checkmate, Draw)
 
-```bash
-ng serve
-```
+## 🚀 Getting Started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Prerequisites
 
-## Code scaffolding
+- Node.js (v18+)
+- Angular CLI
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Installation
 
-```bash
-ng generate component component-name
-```
+1. **Clone the repository**
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+    ```bash
+    git clone https://github.com/your-repo/chess-angular.git
+    cd chess-angular
+    ```
 
-```bash
-ng generate --help
-```
+2. **Install dependencies**
 
-## Building
+    ```bash
+    npm install
+    ```
 
-To build the project run:
+3. **Run the application**
 
-```bash
-ng build
-```
+    ```bash
+    npm start
+    ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+    Navigate to `http://localhost:4200`.
 
-## Running unit tests
+## 🎮 How to Play
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. **Start Game**: Click "New Game" to reset the board.
+2. **Move Pieces**: Click a piece to select it, then click a target square.
+3. **Promotion**: When a pawn reaches the opposite end, select a piece from the modal.
+4. **Win**: Checkmate the Black King (Bot) to win!
 
-```bash
-ng test
-```
+## 🛠️ Tech Stack
 
-## Running end-to-end tests
+- **Frontend**: Angular 17+ (Standalone Components, Signals)
+- **Styling**: Vanilla CSS (CSS Grid, Flexbox, Glassmorphism)
+- **State Management**: Angular Signals
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+<p align="center">
+  Made with ❤️ by [Your Name]
+</p>

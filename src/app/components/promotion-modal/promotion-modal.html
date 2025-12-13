@@ -1,0 +1,23 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="close()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>Promote Pawn</h3>
+        <div class="promotion-options">
+            <button class="option-btn" (click)="select('q')" title="Queen">
+                <span *ngIf="color === 'w'">♕</span>
+                <span *ngIf="color === 'b'">♛</span>
+            </button>
+            <button class="option-btn" (click)="select('r')" title="Rook">
+                <span *ngIf="color === 'w'">♖</span>
+                <span *ngIf="color === 'b'">♜</span>
+            </button>
+            <button class="option-btn" (click)="select('b')" title="Bishop">
+                <span *ngIf="color === 'w'">♗</span>
+                <span *ngIf="color === 'b'">♝</span>
+            </button>
+            <button class="option-btn" (click)="select('n')" title="Knight">
+                <span *ngIf="color === 'w'">♘</span>
+                <span *ngIf="color === 'b'">♞</span>
+            </button>
+        </div>
+    </div>
+</div>

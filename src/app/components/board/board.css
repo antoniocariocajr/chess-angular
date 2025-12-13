@@ -1,11 +1,19 @@
 .board {
     display: flex;
     flex-direction: column;
-    width: 400px;
+
+    max-width: 80vh;
+    width: 600px;
     /* Adjust size */
-    height: 400px;
+    height: 600px;
+    /* Scales with height */
+    aspect-ratio: 1 / 1;
+    /* Keep square */
     border: 5px solid #333;
     user-select: none;
+    background: #333;
+    /* Gap color */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 .rank {
@@ -50,7 +58,8 @@
 
 .highlight {
     /* Optional background highlight */
-    /* background-color: var(--highlight) !important; */
+    background-color: rgba(255, 255, 0, 0.2);
+    /* Adding a subtle highlight anyway just in case */
 }
 
 .legal-dot {
